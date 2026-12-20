@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>МОЯ ПРЕМИЯ 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #6B46C1 0%, #805AD5 50%, #9F7AEA 100%);
+            color: #fff;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            margin-bottom: 50px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: #FFD700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+        }
+
+        .trophy-container {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .trophy-container:hover {
+            transform: scale(1.05);
+        }
+
+        .trophy-svg {
+            width: 220px;
+            height: 320px;
+            filter: drop-shadow(0 10px 25px rgba(0,0,0,0.4));
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .category-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid #FFD700;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.3);
+        }
+
+        .category-title {
+            font-size: 1.8rem;
+            color: #FFD700;
+            margin-bottom: 20px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .achievement-name {
+            font-size: 1.3rem;
+            color: #fff;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .achievement-number {
+            font-size: 4rem;
+            color: #FFD700;
+            font-weight: bold;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .achievement-unit {
+            font-size: 1.5rem;
+            color: #FFD700;
+        }
+
+        .achievement-description {
+            font-size: 1.1rem;
+            color: #E9D5FF;
+            margin-top: 15px;
+        }
+
+        .laureate-section {
+            text-align: center;
+            padding: 50px 20px;
+            margin: 60px 0;
+            background: rgba(255, 215, 0, 0.1);
+            border: 3px solid #FFD700;
+            border-radius: 30px;
+        }
+
+        .laureate-title {
+            font-size: 2.5rem;
+            color: #FFD700;
+            margin-bottom: 30px;
+        }
+
+        .laureate-name {
+            font-size: 5rem;
+            color: #FFD700;
+            font-weight: bold;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+            letter-spacing: 5px;
+            margin-bottom: 30px;
+        }
+
+        .laureate-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 36px;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #FFD700 100%);
+            color: #4A148C;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 20px rgba(255, 215, 0, 0.4), inset 0 2px 4px rgba(255,255,255,0.5);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            text-transform: uppercase;
+        }
+
+        .laureate-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 12px 28px rgba(255, 215, 0, 0.6), inset 0 2px 4px rgba(255,255,255,0.5);
+        }
+
+        .laureate-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .laureate-btn .btn-icon {
+            font-size: 1.6rem;
+            line-height: 1;
+        }
+
+        .laureate-btn.playing {
+            animation: btnPulse 0.6s ease;
+        }
+
+        @keyframes btnPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); box-shadow: 0 0 30px rgba(255, 215, 0, 0.9); }
+            100% { transform: scale(1); }
+        }
+
+        .goals-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid #FFD700;
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 60px;
+        }
+
+        .goals-title {
+            font-size: 2.5rem;
+            color: #FFD700;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .goal-item {
+            font-size: 1.3rem;
+            color: #fff;
+            padding: 15px;
+            margin: 15px 0;
+            background: rgba(255, 215, 0, 0.1);
+            border-left: 4px solid #FFD700;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .goal-item:hover {
+            transform: translateX(5px);
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        /* Оверлей тунца */
+        .tuna-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 50, 0.85);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            animation: tunaFadeIn 0.5s ease forwards;
+        }
+
+        .tuna-overlay.hiding {
+            animation: tunaFadeOut 0.8s ease forwards;
+        }
+
+        @keyframes tunaFadeIn {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes tunaFadeOut {
+            from { opacity: 1; transform: scale(1); }
+            to { opacity: 0; transform: scale(1.2); }
+        }
+
+        .tuna-svg {
+            width: 85vmin;
+            height: 60vmin;
+            max-width: 900px;
+            max-height: 650px;
+            animation: tunaSwim 3s ease-in-out infinite;
+        }
+
+        @keyframes tunaSwim {
+            0%, 100% { transform: translateX(0) rotate(-2deg); }
+            50% { transform: translateX(20px) rotate(2deg); }
+        }
+
+        /* Конфетти шахматных фигур */
+        .chess-confetti {
+            position: fixed;
+            top: -50px;
+            font-size: 40px;
+            color: #FFD700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            pointer-events: none;
+            z-index: 9998;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0.3;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .trophy-svg {
+                width: 170px;
+                height: 250px;
+            }
+
+            .categories {
+                grid-template-columns: 1fr;
+            }
+
+            .achievement-number {
+                font-size: 3rem;
+            }
+
+            .laureate-name {
+                font-size: 3.5rem;
+            }
+
+            .goals-title {
+                font-size: 2rem;
+            }
+
+            .goal-item {
+                font-size: 1.1rem;
+            }
+
+            .chess-confetti {
+                font-size: 28px;
+            }
+
+            .laureate-btn {
+                font-size: 1.1rem;
+                padding: 14px 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>МОЯ ПРЕМИЯ 2026</h1>
+            <div class="trophy-container" id="trophyContainer">
+                <svg class="trophy-svg" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="goldBody" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#B8860B;stop-opacity:1" />
+                            <stop offset="25%" style="stop-color:#FFD700;stop-opacity:1" />
+                            <stop offset="50%" style="stop-color:#FFF4B0;stop-opacity:1" />
+                            <stop offset="75%" style="stop-color:#FFD700;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#B8860B;stop-opacity:1" />
+                        </linearGradient>
+                        <linearGradient id="goldBase" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#8B6914;stop-opacity:1" />
+                            <stop offset="50%" style="stop-color:#FFD700;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#8B6914;stop-opacity:1" />
+                        </linearGradient>
+                        <radialGradient id="goldShine" cx="35%" cy="30%" r="60%">
+                            <stop offset="0%" style="stop-color:#FFF8DC;stop-opacity:1" />
+                            <stop offset="60%" style="stop-color:#FFD700;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#B8860B;stop-opacity:1" />
+                        </radialGradient>
+                    </defs>
+
+                    <ellipse cx="100" cy="285" rx="70" ry="12" fill="url(#goldBase)" stroke="#6B4E0A" stroke-width="2"/>
+                    <rect x="30" y="273" width="140" height="12" fill="url(#goldBase)" stroke="#6B4E0A" stroke-width="2"/>
+                    <ellipse cx="100" cy="273" rx="70" ry="12" fill="url(#goldBody)" stroke="#6B4E0A" stroke-width="2"/>
+
+                    <ellipse cx="100" cy="260" rx="55" ry="9" fill="url(#goldBase)" stroke="#6B4E0A" stroke-width="2"/>
+                    <rect x="45" y="250" width="110" height="10" fill="url(#goldBody)" stroke="#6B4E0A" stroke-width="2"/>
+                    <ellipse cx="100" cy="250" rx="55" ry="9" fill="url(#goldBody)" stroke="#6B4E0A" stroke-width="2"/>
+
+                    <path d="M 65 250 Q 60 230 75 210 L 125 210 Q 140 230 135 250 Z" 
+                          fill="url(#goldBody)" stroke="#6B4E0A" stroke-width="2"/>
+
+                    <ellipse cx="100" cy="210" rx="35" ry="7" fill="url(#goldBase)" stroke="#6B4E0A" stroke-width="2"/>
+                    <rect x="65" y="203" width="70" height="7" fill="url(#goldBody)" stroke="#6B4E0A" stroke-width="2"/>
+                    <ellipse cx="100" cy="203" rx="35" ry="7" fill="url(#goldBody)" stroke="#6B4E0A" stroke-width="2"/>
+
+                    <path d="M 70 203 Q 68 170 78 140 Q 82 125 85 115 L 115 115 Q 118 125 122 140 Q 132 170 130 203 Z" 
+                          fill="url(#goldShine)" stroke="#6B4E0A" stroke-width="2"/>
+
+                    <ellipse cx="100" cy="115" rx="28" ry="6" fill="url(#goldBase)" stroke="#6B4E0A" stroke-width="2"/>
+                    <rect x="72" y="108" width="56" height="7" fill="url(#goldBody)" stroke="#6B4E0A" stroke-width="2"/>
+                    <ellipse cx="100" cy="108" rx="28" ry="6" fill="url(#goldBody)" stroke="#6B4E0A" stroke-width="2"/>
+
+                    <circle cx="100" cy="85" r="28" fill="url(#goldShine)" stroke="#6B4E0A" stroke-width="2"/>
+                    
+                    <ellipse cx="90" cy="75" rx="8" ry="12" fill="rgba(255,255,255,0.4)"/>
+
+                    <ellipse cx="100" cy="60" rx="10" ry="3" fill="url(#goldBase)" stroke="#6B4E0A" stroke-width="1.5"/>
+
+                    <rect x="96" y="25" width="8" height="38" fill="url(#goldBody)" stroke="#6B4E0A" stroke-width="1.5" rx="1"/>
+                    <rect x="82" y="38" width="36" height="8" fill="url(#goldBody)" stroke="#6B4E0A" stroke-width="1.5" rx="1"/>
+
+                    <rect x="98" y="28" width="2" height="30" fill="rgba(255,255,255,0.5)"/>
+                    <rect x="85" y="40" width="28" height="2" fill="rgba(255,255,255,0.5)"/>
+
+                    <path d="M 82 180 Q 80 155 88 135" stroke="rgba(255,255,255,0.4)" stroke-width="2" fill="none" stroke-linecap="round"/>
+                </svg>
+            </div>
+        </header>
+
+        <section class="categories">
+            <div class="category-card">
+                <div class="category-title">СПОРТ</div>
+                <div class="achievement-name">Достижение года</div>
+                <div class="achievement-number">3</div>
+                <div class="achievement-unit">МЕСТО</div>
+                <div class="achievement-description">Участвовал в соревнованиях по каратэ и занял 3 место</div>
+            </div>
+
+            <div class="category-card">
+                <div class="category-title">ШАХМАТЫ</div>
+                <div class="achievement-name">Достижение года</div>
+                <div class="achievement-number">2</div>
+                <div class="achievement-unit">МЕСТО</div>
+                <div class="achievement-description">Участвовал в соревнованиях по шахматам и занял 2 место</div>
+            </div>
+
+            <div class="category-card">
+                <div class="category-title">ПРЕДПРИНИМАТЕЛЬСТВО</div>
+                <div class="achievement-name">Достижение года</div>
+                <div class="achievement-number">45 000</div>
+                <div class="achievement-unit">РУБЛЕЙ</div>
+                <div class="achievement-description">Заработал на часы 45000 тысяч</div>
+            </div>
+
+            <div class="category-card">
+                <div class="category-title">УЧЁБА</div>
+                <div class="achievement-name">Достижение года</div>
+                <div class="achievement-number">100%</div>
+                <div class="achievement-unit">СТАБИЛЬНОСТЬ</div>
+                <div class="achievement-description">Стабильность в учёбе</div>
+            </div>
+        </section>
+
+        <section class="laureate-section">
+            <h2 class="laureate-title">ЛАУРЕАТ ГОДА</h2>
+            <div class="laureate-name">ИЛЬЯ</div>
+            <button class="laureate-btn" id="laureateBtn">
+                <span class="btn-icon">🔊</span>
+                <span>Поздравить лауреата</span>
+            </button>
+        </section>
+
+        <section class="goals-section">
+            <h2 class="goals-title">ЦЕЛИ НА 2027</h2>
+            <div class="goal-item" id="goalFish">Пойти на рыбалку и поймать большую рыбу</div>
+            <div class="goal-item">Стать популярным блогером в ТикТоке</div>
+        </section>
+    </div>
+
+    <script>
+        // Звуки
+        const soundFish = new Audio('audio/sound.mp3');
+        const soundLaureate = new Audio('audio/sound2.mp3');
+
+        // Тунец при клике на цель "Поймать рыбу"
+        const goalFish = document.getElementById('goalFish');
+        let tunaActive = false;
+
+        goalFish.addEventListener('click', function() {
+            // Запуск звука
+            try {
+                soundFish.currentTime = 0;
+                soundFish.play().catch(() => {});
+            } catch (e) {}
+
+            if (tunaActive) return;
+            tunaActive = true;
+
+            const overlay = document.createElement('div');
+            overlay.className = 'tuna-overlay';
+            overlay.innerHTML = `
+                <svg class="tuna-svg" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="tunaBody" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" style="stop-color:#4A6FA5;stop-opacity:1" />
+                            <stop offset="40%" style="stop-color:#1E3A5F;stop-opacity:1" />
+                            <stop offset="70%" style="stop-color:#C0C0C0;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#F5F5F5;stop-opacity:1" />
+                        </linearGradient>
+                        <radialGradient id="tunaEye" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" style="stop-color:#000;stop-opacity:1" />
+                            <stop offset="60%" style="stop-color:#000;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#FFD700;stop-opacity:1" />
+                        </radialGradient>
+                    </defs>
+                    
+                    <path d="M 100 250 L 30 150 L 60 250 L 30 350 Z" 
+                          fill="#1E3A5F" stroke="#0A1F3F" stroke-width="2"/>
+                    <path d="M 100 250 L 40 180 L 55 250 L 40 320 Z" 
+                          fill="#2C4F7C" opacity="0.6"/>
+                    
+                    <ellipse cx="420" cy="250" rx="340" ry="130" fill="url(#tunaBody)" stroke="#0A1F3F" stroke-width="3"/>
+                    
+                    <path d="M 680 250 Q 780 220 790 250 Q 780 280 680 250 Z" 
+                          fill="url(#tunaBody)" stroke="#0A1F3F" stroke-width="3"/>
+                    
+                    <path d="M 350 130 L 420 60 L 480 130 Z" 
+                          fill="#1E3A5F" stroke="#0A1F3F" stroke-width="2"/>
+                    
+                    <path d="M 350 370 L 420 440 L 480 370 Z" 
+                          fill="#1E3A5F" stroke="#0A1F3F" stroke-width="2"/>
+                    
+                    <path d="M 500 280 L 580 340 L 520 310 Z" 
+                          fill="#2C4F7C" stroke="#0A1F3F" stroke-width="2"/>
+                    
+                    <path d="M 150 250 Q 400 240 700 250" 
+                          stroke="#FFD700" stroke-width="2" fill="none" opacity="0.7"/>
+                    
+                    <path d="M 200 180 Q 400 170 650 180" stroke="#0A1F3F" stroke-width="1" fill="none" opacity="0.4"/>
+                    <path d="M 200 320 Q 400 330 650 320" stroke="#0A1F3F" stroke-width="1" fill="none" opacity="0.4"/>
+                    
+                    <circle cx="720" cy="230" r="18" fill="#fff" stroke="#0A1F3F" stroke-width="2"/>
+                    <circle cx="722" cy="230" r="12" fill="url(#tunaEye)"/>
+                    <circle cx="726" cy="226" r="3" fill="#fff"/>
+                    
+                    <path d="M 785 255 Q 775 260 770 255" stroke="#0A1F3F" stroke-width="2" fill="none"/>
+                    
+                    <path d="M 660 200 Q 650 250 660 300" stroke="#0A1F3F" stroke-width="2" fill="none" opacity="0.6"/>
+                    
+                    <ellipse cx="400" cy="180" rx="150" ry="20" fill="rgba(255,255,255,0.25)"/>
+                </svg>
+            `;
+            document.body.appendChild(overlay);
+
+            setTimeout(() => {
+                overlay.classList.add('hiding');
+                setTimeout(() => {
+                    overlay.remove();
+                    tunaActive = false;
+                }, 800);
+            }, 7000);
+        });
+
+        // Конфетти шахматных фигур при клике на кубок
+        const trophyContainer = document.getElementById('trophyContainer');
+        const chessPieces = ['♔', '♕', '♖', '♗', '♘', '♙'];
+        const confettiColors = ['#FFD700', '#FFA500', '#FFF4B0', '#FFFFFF', '#E9D5FF'];
+
+        trophyContainer.addEventListener('click', function() {
+            const piecesCount = 60;
+            for (let i = 0; i < piecesCount; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'chess-confetti';
+                    confetti.textContent = chessPieces[Math.floor(Math.random() * chessPieces.length)];
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.color = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+                    confetti.style.fontSize = (25 + Math.random() * 35) + 'px';
+                    const fallDuration = 3 + Math.random() * 3;
+                    confetti.style.animationDuration = fallDuration + 's';
+                    confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                    document.body.appendChild(confetti);
+
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, fallDuration * 1000 + 500);
+                }, i * 50);
+            }
+        });
+
+        // Кнопка лауреата — запуск звука
+        const laureateBtn = document.getElementById('laureateBtn');
+        laureateBtn.addEventListener('click', function() {
+            try {
+                soundLaureate.currentTime = 0;
+                soundLaureate.play().catch(() => {});
+            } catch (e) {}
+
+            laureateBtn.classList.remove('playing');
+            void laureateBtn.offsetWidth; // перезапуск анимации
+            laureateBtn.classList.add('playing');
+            setTimeout(() => laureateBtn.classList.remove('playing'), 600);
+        });
+    </script>
+</body>
+</html>
